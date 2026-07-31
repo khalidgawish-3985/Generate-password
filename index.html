@@ -3,26 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Password Generator</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-    <div class="main">
-        <div class="container">
-            <h1>Generate  <span> a Strong Password</span> </h1>
+<div class="background"></div>
+
+<div class="card">
+
+    <h1>
+        🔐 Password
+        <span>Generator</span>
+    </h1>
+
+    <p class="subtitle">
+        Create secure passwords in one click.
+    </p>
+
+    <div class="input-box">
+
+        <input
+            type="text"
+            id="inpu"
+            placeholder="Generate your password"
+            readonly
+        >
+
+        <img
+            src="copy.png"
+            id="y"
+            alt="Copy Password"
+            title="Copy Password"
+        >
+
+    </div>
+
+    <div class="options">
+
+        <div class="option">
+            <label>Password Length</label>
+            <span id="lengthValue">16</span>
         </div>
-        <div class="in">
-            <input type="text" placeholder="Generate your password" id="inpu">
-            <img src="copy.png" id="y" alt="">
-        </div>
-        <button onclick="w()">
-            Generate password
-            <img src="generate.png"  alt="">
-        </button>
-        <p id="msg">✅ Password copied!</p>
-        </div>
-        
-    <script src="script.js"></script>
+
+        <input
+            type="range"
+            min="8"
+            max="32"
+            value="16"
+            id="length"
+        >
+
+        <label><input type="checkbox" id="upper" checked> Uppercase</label>
+
+        <label><input type="checkbox" id="lower" checked> Lowercase</label>
+
+        <label><input type="checkbox" id="number" checked> Numbers</label>
+
+        <label><input type="checkbox" id="symbol" checked> Symbols</label>
+
+    </div>
+
+    <button onclick="w()">
+
+        <img src="generate.png" alt="">
+
+        Generate Password
+
+    </button>
+
+    <div class="strength">
+
+        <div id="strengthBar"></div>
+
+    </div>
+
+    <p id="strengthText">
+        Password Strength
+    </p>
+
+    <p id="msg">
+        ✅ Password copied!
+    </p>
+
+</div>
+
+<script src="script.js"></script>
+
 </body>
 </html>
